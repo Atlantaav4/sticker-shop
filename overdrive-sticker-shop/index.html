@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OVERDRIVE — Gaming & Anime Stickers</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap');
+
+  :root{
+    --ink:#1A1147;
+    --violet:#2D1B69;
+    --hotpink:#FF2E88;
+    --cyan:#00E5FF;
+    --yellow:#FFD400;
+    --cream:#FFF8F0;
+    --grape:#7209B7;
+  }
+
+  *{box-sizing:border-box; margin:0; padding:0;}
+
+  body{
+    background:var(--ink);
+    background-image:
+      radial-gradient(circle at 15% 20%, rgba(255,46,136,0.12), transparent 40%),
+      radial-gradient(circle at 85% 10%, rgba(0,229,255,0.10), transparent 40%),
+      radial-gradient(circle at 50% 90%, rgba(255,212,0,0.08), transparent 45%);
+    color:var(--cream);
+    font-family:'Space Grotesk', sans-serif;
+    min-height:100vh;
+    overflow-x:hidden;
+  }
+
+  .scanlines{
+    pointer-events:none;
+    position:fixed; inset:0; z-index:999;
+    background:repeating-linear-gradient(
+      to bottom, rgba(255,255,255,0.015) 0px, rgba(255,255,255,0.015) 1px,
+      transparent 1px, transparent 3px
+    );
+    mix-blend-mode:overlay;
+  }
+
+  /* ---------- HEADER ---------- */
+  header{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:22px 5%;
+    position:sticky; top:0; z-index:100;
+    background:rgba(26,17,71,0.85);
+    backdrop-filter:blur(10px);
+    border-bottom:3px solid var(--hotpink);
+  }
+  .logo{
+    font-family:'Press Start 2P', monospace;
+    font-size:16px;
+    color:var(--yellow);
+    letter-spacing:1px;
+    text-shadow:3px 3px 0 var(--hotpink);
+  }
+  .logo span{color:var(--cyan);}
+
+  .cart-btn{
+    display:flex; align-items:center; gap:10px;
+    background:var(--hotpink);
+    color:var(--ink);
+    border:none;
+    padding:12px 20px;
+    border-radius:30px;
+    font-family:'Space Grotesk', sans-serif;
+    font-weight:700;
+    font-size:14px;
+    cursor:pointer;
+    transition:transform .15s ease;
+    box-shadow:0 4px 0 #b3005e;
+  }
+  .cart-btn:hover{transform:translateY(-2px);}
+  .cart-btn:active{transform:translateY(2px); box-shadow:0 1px 0 #b3005e;}
+  .cart-count{
+    background:var(--ink); color:var(--yellow);
+    font-family:'JetBrains Mono', monospace;
+    border-radius:50%;
+    width:22px; height:22px;
+    display:flex; align-items:center; justify-content:center;
+    font-size:12px;
+    transition:transform .2s ease;
+  }
+  .bump{animation:bump .35s ease;}
+  @keyframes bump{0%{transform:scale(1)} 40%{transform:scale(1.5)} 100%{transform:scale(1)}}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    padding:90px 5% 60px;
+    text-align:center;
+    position:relative;
+  }
+  .hero .eyebrow{
+    font-family:'JetBrains Mono', monospace;
+    color:var(--cyan);
+    font-size:13px;
+    letter-spacing:3px;
+    margin-bottom:18px;
+  }
+  .hero h1{
+    font-family:'Press Start 2P', monospace;
+    font-size:clamp(24px, 5.5vw, 52px);
+    line-height:1.5;
+    color:var(--cream);
+    margin-bottom:22px;
+  }
+  .hero h1 .hl1{color:var(--hotpink); text-shadow:4px 4px 0 var(--grape);}
+  .hero h1 .hl2{color:var(--cyan); text-shadow:4px 4px 0 var(--grape);}
+  .hero p{
+    max-width:520px;
+    margin:0 auto 34px;
+    font-size:17px;
+    color:#cfc7ff;
+  }
+  .hero-cta{
+    display:inline-flex; gap:16px; flex-wrap:wrap; justify-content:center;
+  }
+  .btn-primary, .btn-ghost{
+    font-family:'Space Grotesk', sans-serif;
+    font-weight:700;
+    font-size:15px;
+    padding:14px 30px;
+    border-radius:30px;
+    cursor:pointer;
+    border:none;
+    transition:transform .15s ease;
+  }
+  .btn-primary{
+    background:var(--yellow); color:var(--ink);
+    box-shadow:0 5px 0 #b39400;
+  }
+  .btn-primary:hover{transform:translateY(-2px);}
+  .btn-primary:active{transform:translateY(3px); box-shadow:0 1px 0 #b39400;}
+  .btn-ghost{
+    background:transparent; color:var(--cream);
+    border:2px solid var(--cream);
+  }
+  .btn-ghost:hover{background:rgba(255,255,255,0.08);}
+
+  /* ---------- FILTER ---------- */
+  .filters{
+    display:flex; gap:12px; justify-content:center; flex-wrap:wrap;
+    padding:0 5% 40px;
+  }
+  .filter-btn{
+    font-family:'JetBrains Mono', monospace;
+    font-size:13px;
+    background:rgba(255,255,255,0.06);
+    color:var(--cream);
+    border:2px solid rgba(255,255,255,0.15);
+    padding:10px 20px;
+    border-radius:20px;
+    cursor:pointer;
+    transition:all .15s ease;
+  }
+  .filter-btn:hover{border-color:var(--cyan);}
+  .filter-btn.active{
+    background:var(--cyan);
+    color:var(--ink);
+    border-color:var(--cyan);
+    font-weight:700;
+  }
+
+  /* ---------- GRID ---------- */
+  .grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fill, minmax(240px, 1fr));
+    gap:34px;
+    padding:0 5% 90px;
+    max-width:1300px;
+    margin:0 auto;
+  }
+
+  .card{
+    position:relative;
+    background:var(--cream);
+    border-radius:18px;
+    padding:26px 20px 20px;
+    text-align:center;
+    box-shadow:0 10px 0 rgba(0,0,0,0.25);
+    transition:transform .25s ease, box-shadow .25s ease;
+    border:3px dashed rgba(26,17,71,0.15);
+  }
+  .card:hover{
+    transform:translateY(-8px) rotate(-1.5deg);
+    box-shadow:0 18px 0 rgba(0,0,0,0.25);
+  }
+  .card .peel{
+    position:absolute; top:-2px; right:-2px;
+    width:34px; height:34px;
+    background:linear-gradient(135deg, transparent 50%, var(--ink) 50%);
+    border-radius:0 18px 0 18px;
+    opacity:0;
+    transform:translate(4px,-4px);
+    transition:all .25s ease;
+  }
+  .card:hover .peel{opacity:0.85; transform:translate(0,0);}
+
+  .card .art{
+    width:100%; height:140px;
+    display:flex; align-items:center; justify-content:center;
+    margin-bottom:14px;
+  }
+  .card .art svg{width:120px; height:120px; filter:drop-shadow(0 6px 6px rgba(0,0,0,0.15));}
+
+  .card h3{
+    font-size:17px; color:var(--ink);
+    margin-bottom:4px;
+    font-weight:700;
+  }
+  .card .tag{
+    font-family:'JetBrains Mono', monospace;
+    font-size:11px;
+    color:var(--grape);
+    text-transform:uppercase;
+    letter-spacing:1px;
+    margin-bottom:10px;
+    display:block;
+  }
+  .card .price{
+    font-family:'JetBrains Mono', monospace;
+    font-size:20px;
+    font-weight:700;
+    color:var(--ink);
+    margin-bottom:14px;
+  }
+  .add-btn{
+    width:100%;
+    background:var(--ink);
+    color:var(--yellow);
+    border:none;
+    padding:11px;
+    border-radius:10px;
+    font-family:'Space Grotesk', sans-serif;
+    font-weight:700;
+    font-size:14px;
+    cursor:pointer;
+    transition:background .15s ease;
+  }
+  .add-btn:hover{background:var(--grape);}
+  .add-btn.added{background:#2ecc71; color:var(--ink);}
+
+  /* ---------- CART DRAWER ---------- */
+  .overlay{
+    position:fixed; inset:0;
+    background:rgba(0,0,0,0.55);
+    opacity:0; pointer-events:none;
+    transition:opacity .25s ease;
+    z-index:200;
+  }
+  .overlay.show{opacity:1; pointer-events:auto;}
+
+  .drawer{
+    position:fixed; top:0; right:-420px;
+    width:100%; max-width:420px; height:100%;
+    background:var(--violet);
+    border-left:3px solid var(--hotpink);
+    z-index:300;
+    transition:right .3s ease;
+    display:flex; flex-direction:column;
+  }
+  .drawer.open{right:0;}
+
+  .drawer-head{
+    padding:24px; border-bottom:2px solid rgba(255,255,255,0.1);
+    display:flex; justify-content:space-between; align-items:center;
+  }
+  .drawer-head h2{font-family:'Press Start 2P', monospace; font-size:15px; color:var(--yellow);}
+  .close-btn{
+    background:none; border:none; color:var(--cream);
+    font-size:22px; cursor:pointer;
+  }
+
+  .drawer-items{
+    flex:1; overflow-y:auto; padding:16px 24px;
+  }
+  .empty-msg{
+    text-align:center; color:#b8adf0; margin-top:60px;
+    font-family:'JetBrains Mono', monospace; font-size:13px;
+  }
+
+  .drawer-item{
+    display:flex; align-items:center; gap:14px;
+    padding:14px 0;
+    border-bottom:1px dashed rgba(255,255,255,0.15);
+  }
+  .drawer-item .mini-art{width:50px; height:50px; flex-shrink:0;}
+  .drawer-item .mini-art svg{width:100%; height:100%;}
+  .drawer-item .info{flex:1;}
+  .drawer-item .info h4{font-size:14px; color:var(--cream);}
+  .drawer-item .info .p{font-family:'JetBrains Mono', monospace; font-size:12px; color:var(--cyan);}
+  .qty-ctrl{display:flex; align-items:center; gap:8px;}
+  .qty-ctrl button{
+    width:24px; height:24px; border-radius:6px; border:none;
+    background:rgba(255,255,255,0.15); color:var(--cream); cursor:pointer;
+    font-size:14px;
+  }
+  .qty-ctrl button:hover{background:var(--hotpink);}
+  .qty-ctrl span{font-family:'JetBrains Mono', monospace; min-width:16px; text-align:center;}
+
+  .drawer-foot{
+    padding:22px 24px 26px;
+    border-top:2px solid rgba(255,255,255,0.1);
+  }
+  .subtotal-row{
+    display:flex; justify-content:space-between;
+    font-family:'JetBrains Mono', monospace;
+    margin-bottom:16px; font-size:16px;
+  }
+  .subtotal-row span:last-child{color:var(--yellow); font-weight:700;}
+  .checkout-btn{
+    width:100%; background:var(--hotpink); color:var(--ink);
+    border:none; padding:15px; border-radius:14px;
+    font-weight:700; font-size:15px; cursor:pointer;
+    box-shadow:0 5px 0 #b3005e;
+    transition:transform .15s ease;
+  }
+  .checkout-btn:hover{transform:translateY(-2px);}
+  .checkout-btn:active{transform:translateY(3px); box-shadow:0 1px 0 #b3005e;}
+  .checkout-btn:disabled{opacity:0.4; cursor:not-allowed; box-shadow:none; transform:none;}
+
+  /* ---------- CONFIRM MODAL ---------- */
+  .modal{
+    position:fixed; inset:0; z-index:400;
+    display:flex; align-items:center; justify-content:center;
+    background:rgba(0,0,0,0.65);
+    opacity:0; pointer-events:none;
+    transition:opacity .25s ease;
+  }
+  .modal.show{opacity:1; pointer-events:auto;}
+  .modal-box{
+    background:var(--cream); color:var(--ink);
+    padding:40px 34px; border-radius:20px;
+    max-width:360px; text-align:center;
+    transform:scale(0.85); transition:transform .25s ease;
+  }
+  .modal.show .modal-box{transform:scale(1);}
+  .modal-box .stamp{font-size:52px; margin-bottom:10px;}
+  .modal-box h3{font-family:'Press Start 2P', monospace; font-size:15px; margin-bottom:14px; color:var(--grape);}
+  .modal-box p{font-size:14px; margin-bottom:22px; color:#4a3f7a;}
+  .modal-box button{
+    background:var(--ink); color:var(--yellow); border:none;
+    padding:12px 26px; border-radius:12px; font-weight:700; cursor:pointer;
+  }
+
+  footer{
+    text-align:center; padding:30px 5px 50px;
+    font-family:'JetBrains Mono', monospace;
+    font-size:12px; color:#8a7fc4;
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{transition:none !important; animation:none !important;}
+  }
+</style>
+</head>
+<body>
+
+<div class="scanlines"></div>
+
+<header>
+  <div class="logo">OVER<span>DRIVE</span></div>
+  <button class="cart-btn" onclick="openDrawer()">
+    🛒 Cart <span class="cart-count" id="cartCount">0</span>
+  </button>
+</header>
+
+<section class="hero">
+  <div class="eyebrow">// VINYL STICKERS FOR PLAYERS & WATCHERS</div>
+  <h1>PEEL IT. <span class="hl1">STICK IT.</span><br><span class="hl2">FLEX</span> YOUR FANDOM.</h1>
+  <p>Die-cut, waterproof, holo-optional stickers made for laptops, water bottles, and controllers that have seen things.</p>
+  <div class="hero-cta">
+    <button class="btn-primary" onclick="document.getElementById('shop').scrollIntoView({behavior:'smooth'})">Shop the drop</button>
+    <button class="btn-ghost" onclick="openDrawer()">View cart</button>
+  </div>
+</section>
+
+<div class="filters" id="shop">
+  <button class="filter-btn active" data-cat="all">All</button>
+  <button class="filter-btn" data-cat="gaming">Gaming</button>
+  <button class="filter-btn" data-cat="anime">Anime</button>
+</div>
+
+<div class="grid" id="grid"></div>
+
+<footer>
+  © 2026 OVERDRIVE STICKERS — printed on demand, shipped in bubble mailers, zero regrets.
+</footer>
+
+<div class="overlay" id="overlay" onclick="closeDrawer()"></div>
+<div class="drawer" id="drawer">
+  <div class="drawer-head">
+    <h2>YOUR CART</h2>
+    <button class="close-btn" onclick="closeDrawer()">✕</button>
+  </div>
+  <div class="drawer-items" id="drawerItems"></div>
+  <div class="drawer-foot">
+    <div class="subtotal-row"><span>Subtotal</span><span id="subtotal">$0.00</span></div>
+    <button class="checkout-btn" id="checkoutBtn" onclick="checkout()" disabled>Checkout</button>
+  </div>
+</div>
+
+<div class="modal" id="modal">
+  <div class="modal-box">
+    <div class="stamp">✅</div>
+    <h3>ORDER PLACED!</h3>
+    <p>Payment received. Your stickers ship in 3–5 days — check your email for a receipt and tracking info.</p>
+    <button onclick="closeModal()">Nice</button>
+  </div>
+</div>
+
+<script>
+const PRODUCTS = [
+  {id:1, name:"Pixel Slime", cat:"gaming", price:3.50, svg:`<svg viewBox="0 0 100 100"><ellipse cx="50" cy="65" rx="38" ry="28" fill="#39D98A"/><path d="M15 60 Q50 15 85 60 Q85 85 50 90 Q15 85 15 60Z" fill="#39D98A"/><circle cx="38" cy="55" r="6" fill="#1A1147"/><circle cx="62" cy="55" r="6" fill="#1A1147"/><path d="M38 72 Q50 80 62 72" stroke="#1A1147" stroke-width="3" fill="none" stroke-linecap="round"/><ellipse cx="35" cy="45" rx="6" ry="4" fill="#ffffff" opacity="0.6"/></svg>`},
+  {id:2, name:"Boss Rush Crest", cat:"gaming", price:4.00, svg:`<svg viewBox="0 0 100 100"><path d="M50 8 L88 25 L88 55 Q88 85 50 95 Q12 85 12 55 L12 25 Z" fill="#7209B7"/><path d="M50 20 L78 32 L78 55 Q78 76 50 84 Q22 76 22 55 L22 32 Z" fill="#FF2E88"/><path d="M50 34 L50 70 M36 44 L64 60 M64 44 L36 60" stroke="#FFD400" stroke-width="5" stroke-linecap="round"/></svg>`},
+  {id:3, name:"Respawn Cat", cat:"gaming", price:3.50, svg:`<svg viewBox="0 0 100 100"><path d="M28 30 L20 8 L40 22Z" fill="#FF9F1C"/><path d="M72 30 L80 8 L60 22Z" fill="#FF9F1C"/><circle cx="50" cy="52" r="34" fill="#FF9F1C"/><circle cx="38" cy="48" r="5" fill="#1A1147"/><circle cx="62" cy="48" r="5" fill="#1A1147"/><path d="M40 62 Q50 68 60 62" stroke="#1A1147" stroke-width="3" fill="none" stroke-linecap="round"/><rect x="26" y="80" width="48" height="8" rx="4" fill="#1A1147"/><rect x="26" y="80" width="30" height="8" rx="4" fill="#39D98A"/></svg>`},
+  {id:4, name:"Ramen Break", cat:"anime", price:3.00, svg:`<svg viewBox="0 0 100 100"><path d="M18 45 L82 45 L74 82 Q50 92 26 82 Z" fill="#FF2E88"/><ellipse cx="50" cy="45" rx="32" ry="10" fill="#FFF8F0"/><path d="M30 45 Q50 55 70 45" stroke="#FFD400" stroke-width="4" fill="none"/><path d="M38 20 Q34 30 40 36" stroke="#cfc7ff" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M50 15 Q46 26 52 33" stroke="#cfc7ff" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M62 20 Q58 30 64 36" stroke="#cfc7ff" stroke-width="4" fill="none" stroke-linecap="round"/></svg>`},
+  {id:5, name:"Sakura Blade", cat:"anime", price:4.50, svg:`<svg viewBox="0 0 100 100"><rect x="46" y="10" width="8" height="55" rx="3" fill="#00E5FF"/><rect x="30" y="60" width="40" height="8" rx="3" fill="#7209B7"/><rect x="44" y="66" width="12" height="24" rx="3" fill="#1A1147"/><circle cx="25" cy="30" r="7" fill="#FF2E88"/><circle cx="70" cy="22" r="6" fill="#FF2E88"/><circle cx="78" cy="45" r="5" fill="#FF2E88"/><circle cx="20" cy="55" r="5" fill="#FF2E88"/></svg>`},
+  {id:6, name:"Controller Ghost", cat:"gaming", price:3.50, svg:`<svg viewBox="0 0 100 100"><path d="M20 40 Q20 15 50 15 Q80 15 80 40 L80 75 Q80 92 66 84 L60 78 L40 78 L34 84 Q20 92 20 75 Z" fill="#B8B5FF"/><circle cx="38" cy="45" r="6" fill="#1A1147"/><circle cx="62" cy="45" r="6" fill="#1A1147"/><circle cx="30" cy="62" r="6" fill="#FF2E88"/><circle cx="70" cy="62" r="6" fill="#00E5FF"/></svg>`},
+  {id:7, name:"Level Up Potion", cat:"gaming", price:3.00, svg:`<svg viewBox="0 0 100 100"><rect x="42" y="10" width="16" height="16" fill="#39D98A"/><path d="M38 26 L62 26 L70 50 Q78 90 50 92 Q22 90 30 50 Z" fill="#00E5FF"/><path d="M32 55 Q50 65 68 55 L66 78 Q50 88 34 78 Z" fill="#39D98A"/><path d="M50 30 L44 44 L52 44 L46 58" stroke="#FFD400" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>`},
+  {id:8, name:"Neko Headphones", cat:"anime", price:4.00, svg:`<svg viewBox="0 0 100 100"><circle cx="50" cy="52" r="32" fill="#FFD4E5"/><path d="M28 30 L20 8 L42 20Z" fill="#FF2E88"/><path d="M72 30 L80 8 L58 20Z" fill="#FF2E88"/><circle cx="40" cy="50" r="5" fill="#1A1147"/><circle cx="60" cy="50" r="5" fill="#1A1147"/><circle cx="20" cy="52" r="10" fill="#7209B7"/><circle cx="80" cy="52" r="10" fill="#7209B7"/><path d="M20 42 Q50 10 80 42" stroke="#7209B7" stroke-width="5" fill="none"/></svg>`},
+  {id:9, name:"Critical Hit!", cat:"gaming", price:3.50, svg:`<svg viewBox="0 0 100 100"><path d="M50 5 L61 38 L95 38 L67 58 L78 92 L50 71 L22 92 L33 58 L5 38 L39 38Z" fill="#FFD400"/><text x="50" y="58" font-family="Arial" font-weight="900" font-size="16" fill="#FF2E88" text-anchor="middle">CRIT</text></svg>`},
+  {id:10, name:"Mochi Mage", cat:"anime", price:4.50, svg:`<svg viewBox="0 0 100 100"><circle cx="50" cy="58" r="34" fill="#FFF8F0"/><path d="M22 45 Q50 -5 78 45 Q78 30 50 25 Q22 30 22 45Z" fill="#7209B7"/><circle cx="50" cy="15" r="6" fill="#FFD400"/><circle cx="38" cy="60" r="5" fill="#1A1147"/><circle cx="62" cy="60" r="5" fill="#1A1147"/><circle cx="34" cy="70" r="6" fill="#FF9F1C" opacity="0.7"/><circle cx="66" cy="70" r="6" fill="#FF9F1C" opacity="0.7"/></svg>`}
+];
+
+let cart = {};
+
+function renderGrid(filter='all'){
+  const grid = document.getElementById('grid');
+  grid.innerHTML = '';
+  PRODUCTS.filter(p => filter==='all' || p.cat===filter).forEach(p => {
+    const card = document.createElement('div');
+    card.className = 'card';
+    card.innerHTML = `
+      <div class="peel"></div>
+      <div class="art">${p.svg}</div>
+      <span class="tag">${p.cat}</span>
+      <h3>${p.name}</h3>
+      <div class="price">$${p.price.toFixed(2)}</div>
+      <button class="add-btn" onclick="addToCart(${p.id}, this)">Add to cart</button>
+    `;
+    grid.appendChild(card);
+  });
+}
+
+function addToCart(id, btn){
+  cart[id] = (cart[id] || 0) + 1;
+  updateCartUI();
+  if(btn){
+    btn.textContent = 'Added ✓';
+    btn.classList.add('added');
+    setTimeout(()=>{ btn.textContent='Add to cart'; btn.classList.remove('added'); }, 900);
+  }
+  const countEl = document.getElementById('cartCount');
+  countEl.classList.remove('bump'); void countEl.offsetWidth; countEl.classList.add('bump');
+}
+
+function changeQty(id, delta){
+  cart[id] = (cart[id]||0) + delta;
+  if(cart[id] <= 0) delete cart[id];
+  updateCartUI();
+}
+
+function updateCartUI(){
+  const totalItems = Object.values(cart).reduce((a,b)=>a+b,0);
+  document.getElementById('cartCount').textContent = totalItems;
+
+  const itemsEl = document.getElementById('drawerItems');
+  const ids = Object.keys(cart);
+  if(ids.length === 0){
+    itemsEl.innerHTML = '<div class="empty-msg">Your cart is empty.<br>Go peel something off the shelf.</div>';
+  } else {
+    itemsEl.innerHTML = ids.map(id => {
+      const p = PRODUCTS.find(x => x.id == id);
+      const qty = cart[id];
+      return `
+        <div class="drawer-item">
+          <div class="mini-art">${p.svg}</div>
+          <div class="info">
+            <h4>${p.name}</h4>
+            <div class="p">$${p.price.toFixed(2)}</div>
+          </div>
+          <div class="qty-ctrl">
+            <button onclick="changeQty(${p.id}, -1)">−</button>
+            <span>${qty}</span>
+            <button onclick="changeQty(${p.id}, 1)">+</button>
+          </div>
+        </div>
+      `;
+    }).join('');
+  }
+
+  const subtotal = ids.reduce((sum, id) => {
+    const p = PRODUCTS.find(x => x.id == id);
+    return sum + p.price * cart[id];
+  }, 0);
+  document.getElementById('subtotal').textContent = '$' + subtotal.toFixed(2);
+  document.getElementById('checkoutBtn').disabled = ids.length === 0;
+}
+
+function openDrawer(){
+  document.getElementById('drawer').classList.add('open');
+  document.getElementById('overlay').classList.add('show');
+}
+function closeDrawer(){
+  document.getElementById('drawer').classList.remove('open');
+  document.getElementById('overlay').classList.remove('show');
+}
+async function checkout(){
+  const items = Object.keys(cart).map(id => {
+    const p = PRODUCTS.find(x => x.id == id);
+    return { name: p.name, price: p.price, qty: cart[id] };
+  });
+  const btn = document.getElementById('checkoutBtn');
+  const originalText = btn.textContent;
+  btn.disabled = true;
+  btn.textContent = 'Redirecting to secure checkout…';
+  try {
+    const res = await fetch('/.netlify/functions/create-checkout', {
+      method: 'POST',
+      body: JSON.stringify({ items })
+    });
+    const data = await res.json();
+    if (data.url) {
+      window.location.href = data.url;
+    } else {
+      alert('Checkout error: ' + (data.error || 'Something went wrong.'));
+      btn.disabled = false;
+      btn.textContent = originalText;
+    }
+  } catch (err) {
+    alert('Network error — please try again.');
+    btn.disabled = false;
+    btn.textContent = originalText;
+  }
+}
+function closeModal(){
+  document.getElementById('modal').classList.remove('show');
+  const url = new URL(window.location);
+  url.searchParams.delete('success');
+  url.searchParams.delete('canceled');
+  window.history.replaceState({}, '', url);
+}
+
+window.addEventListener('DOMContentLoaded', () => {
+  const params = new URLSearchParams(window.location.search);
+  if (params.get('success')){
+    cart = {};
+    updateCartUI();
+    document.getElementById('modal').classList.add('show');
+  }
+  if (params.get('canceled')){
+    openDrawer();
+  }
+});
+
+document.querySelectorAll('.filter-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    renderGrid(btn.dataset.cat);
+  });
+});
+
+renderGrid();
+updateCartUI();
+</script>
+
+</body>
+</html>
